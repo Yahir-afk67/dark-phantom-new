@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DARK PHANTOM</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:#080610;
+ color:white;
+ font-family:Arial,sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:20px;
+}
+main{width:100%;max-width:600px}
+h1{
+ color:#bd72ff;
+ font-size:42px;
+ text-shadow:0 0 20px #9b36ff;
+}
+button{
+ width:100%;
+ padding:17px;
+ margin:10px 0;
+ background:#190d2b;
+ color:white;
+ border:1px solid #a34cff;
+ border-radius:12px;
+ font-weight:bold;
+ font-size:16px;
+}
+button:hover{background:#6520a5}
+#status{color:#d2a5ff}
+</style>
+</head>
+<body>
+<main>
+<h1>DARK PHANTOM</h1>
+<p>DESKTOP FILE CENTER</p>
+
+<input id="fileInput" type="file"
+accept=".html,.htm" hidden>
+
+<button id="openFile">OPEN FILE</button>
+<button id="newTab">NEW TAB</button>
+<button id="recent">RECENT</button>
+<button id="fullscreen">FULLSCREEN</button>
+
+<p id="status">READY</p>
+</main>
+
+<script>
+const fileInput=document.getElementById("fileInput");
+const statusText=document.getElementById("status");
+let selectedFile=null;
+let recentFiles=[];
+
+document.getElementById("openFile").onclick=()=>{
+ fileInput.click();
+};
+
+fileInput.onchange=()=>{
+ selectedFile=fileInput.files[0];
+ if(!selectedFile)return;
+ recentFiles.unshift(selectedFile.name);
+ recentFiles=recentFiles.slice(0,10);
+ statusText.textContent="SELECTED: "+selectedFile.name;
+};
+
+document.getElementById("newTab").onclick=()=>{
+ if(!selectedFile){
+  statusText.textContent="SELECT A FILE FIRST";
+  return;
+ }
+ const url=URL.createObjectURL(selectedFile);
+ window.open(url,"_blank");
+ statusText.textContent="OPENED IN NEW TAB";
+};
+
+document.getElementById("recent").onclick=()=>{
+ statusText.textContent=recentFiles.length
+ ? "RECENT: "+recentFiles.join(", ")
+ : "NO RECENT FILES";
+};
+
+document.getElementById("fullscreen").onclick=()=>{
+ if(!document.fullscreenElement){
+  document.documentElement.requestFullscreen();
+ }else{
+  document.exitFullscreen();
+ }
+};
+</script>
+</body>
+</html>
